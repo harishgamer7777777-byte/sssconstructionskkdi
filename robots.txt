@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://sssconstructionskkdi-git-main-hashtech-07f6.vercel.app/sitemap.xml
+Sitemap: https://sssconstructionskkdi.vercel.app/sitemap.xml
