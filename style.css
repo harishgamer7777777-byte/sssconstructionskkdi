@@ -835,3 +835,15 @@ a:focus-visible {
     transition: none !important;
   }
 }
+
+.sss-blueprint-card,
+.sss-design-card,
+.sss-stat-card {
+  transition: filter .3s ease;
+}
+
+.sss-motion-scene:hover .sss-blueprint-card,
+.sss-motion-scene:hover .sss-design-card,
+.sss-motion-scene:hover .sss-stat-card {
+  filter: brightness(1.12);
+}
