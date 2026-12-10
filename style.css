@@ -406,3 +406,432 @@ a:focus-visible {
     transform: none;
   }
 }
+
+/* ==========================================
+   SSS CONSTRUCTIONS
+   CINEMATIC 3D ARCHITECTURE HERO
+========================================== */
+
+.sss-motion-hero {
+  grid-template-columns: 1fr 1.05fr;
+  gap: 3vw;
+  min-height: 760px;
+  isolation: isolate;
+}
+
+.sss-motion-copy {
+  position: relative;
+  z-index: 5;
+}
+
+.sss-motion-copy h1 {
+  animation: sssHeadingEnter 1s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.sss-motion-copy > p {
+  animation: sssHeadingEnter 1.2s .12s both;
+}
+
+.sss-motion-scene {
+  position: relative;
+  height: 540px;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+  isolation: isolate;
+}
+
+.sss-motion-glow {
+  position: absolute;
+  width: 80%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #d5aa6235 0%,
+    #b17d3020 35%,
+    transparent 72%
+  );
+  filter: blur(28px);
+  animation: sssGlowPulse 6s ease-in-out infinite;
+}
+
+.sss-motion-ring {
+  position: absolute;
+  width: 76%;
+  aspect-ratio: 1;
+  border: 1px solid #d5aa6240;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.sss-ring-one {
+  transform: rotateX(67deg) rotateZ(-24deg);
+  animation: sssRingRotate 20s linear infinite;
+}
+
+.sss-ring-two {
+  width: 88%;
+  transform: rotateX(67deg) rotateZ(35deg);
+  border-style: dashed;
+  opacity: .55;
+  animation: sssRingRotate 28s linear infinite reverse;
+}
+
+/* Floating glass cards */
+
+.sss-blueprint-card,
+.sss-design-card,
+.sss-stat-card {
+  position: absolute;
+  z-index: 3;
+  background: linear-gradient(
+    145deg,
+    #1c2428ed,
+    #0a1013f2
+  );
+  border: 1px solid #d5aa6270;
+  box-shadow:
+    0 25px 70px #0008,
+    inset 0 1px 0 #ffffff16;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transform-style: preserve-3d;
+}
+
+.sss-blueprint-card {
+  width: 60%;
+  height: 260px;
+  left: 2%;
+  top: 11%;
+  padding: 20px;
+  transform: rotateY(13deg) rotateX(5deg);
+  animation: sssCardFloatOne 7s ease-in-out infinite;
+}
+
+.sss-design-card {
+  width: 48%;
+  height: 230px;
+  right: 0;
+  bottom: 13%;
+  padding: 19px;
+  transform: rotateY(-13deg) rotateX(5deg);
+  animation: sssCardFloatTwo 8s ease-in-out infinite;
+}
+
+.sss-stat-card {
+  width: 42%;
+  min-height: 130px;
+  right: 0;
+  top: 5%;
+  padding: 18px;
+  transform: rotateY(-9deg);
+  animation: sssCardFloatThree 6s ease-in-out infinite;
+}
+
+.sss-card-label,
+.sss-card-caption {
+  display: block;
+  color: #d9b777;
+  font: 9px "DM Mono", monospace;
+  letter-spacing: .15em;
+}
+
+.sss-card-caption {
+  margin-top: 13px;
+  color: #b7ae9c;
+  font-size: 8px;
+}
+
+/* Architectural blueprint */
+
+.sss-blueprint {
+  height: 165px;
+  margin-top: 12px;
+  position: relative;
+  border: 1px solid #d5aa6288;
+  background:
+    linear-gradient(90deg, transparent 49.5%, #d5aa6240 50%, transparent 50.5%),
+    linear-gradient(0deg, transparent 49.5%, #d5aa6240 50%, transparent 50.5%),
+    repeating-linear-gradient(90deg, transparent 0 19px, #d5aa6218 20px),
+    repeating-linear-gradient(0deg, transparent 0 19px, #d5aa6218 20px);
+}
+
+.sss-room {
+  position: absolute;
+  border: 2px solid #e0c184;
+}
+
+.room-one {
+  inset: 12% 48% 52% 9%;
+}
+
+.room-two {
+  inset: 12% 9% 52% 53%;
+}
+
+.room-three {
+  inset: 49% 48% 10% 9%;
+}
+
+.room-four {
+  inset: 49% 9% 10% 53%;
+}
+
+.sss-blueprint-door {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 48%;
+  bottom: 10%;
+  border: 1px solid #fff0c5;
+  border-left: 0;
+  border-bottom: 0;
+}
+
+/* Miniature building illustration */
+
+.sss-mini-building {
+  height: 145px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 12px;
+}
+
+.sss-building-roof {
+  width: 65%;
+  height: 0;
+  border-left: 48px solid transparent;
+  border-right: 48px solid transparent;
+  border-bottom: 30px solid #d3ad6b;
+  filter: drop-shadow(0 0 12px #d5aa6255);
+}
+
+.sss-building-body {
+  width: 58%;
+  height: 65px;
+  background: linear-gradient(100deg, #d2b47e, #8d7046);
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  position: relative;
+}
+
+.sss-building-body i {
+  width: 12px;
+  height: 23px;
+  background: #182126;
+  border: 1px solid #fff1c2;
+}
+
+.sss-building-body b {
+  position: absolute;
+  bottom: 0;
+  width: 22px;
+  height: 35px;
+  background: #3d3020;
+  border: 1px solid #e8c98c;
+}
+
+.sss-building-base {
+  width: 72%;
+  height: 5px;
+  background: #e2c58d;
+  box-shadow: 0 5px 18px #d5aa6255;
+}
+
+/* Project stats */
+
+.sss-stat-card strong {
+  display: block;
+  color: #f0d398;
+  font: 500 36px "Cormorant Garamond", serif;
+  margin-top: 15px;
+}
+
+.sss-stat-card small {
+  color: #b8b1a3;
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .1em;
+}
+
+.sss-stat-line {
+  height: 3px;
+  background: #ffffff1a;
+  margin: 12px 0;
+}
+
+.sss-stat-line i {
+  display: block;
+  height: 100%;
+  width: 72%;
+  background: linear-gradient(90deg, #a77b39, #f1d79f);
+}
+
+/* Central brand mark */
+
+.sss-center-mark {
+  position: absolute;
+  z-index: 2;
+  width: 120px;
+  height: 120px;
+  border: 1px solid #d5aa6277;
+  border-radius: 50%;
+  background: radial-gradient(circle, #283034, #090e10);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 55px #d5aa6230;
+}
+
+.sss-center-mark span {
+  color: #f1d69d;
+  font: 500 44px "Cormorant Garamond", serif;
+}
+
+.sss-center-mark small {
+  color: #d3b477;
+  font: 7px "DM Mono", monospace;
+  letter-spacing: .15em;
+}
+
+.sss-scene-caption {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  bottom: 1%;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #c7ad7c;
+  font: 8px "DM Mono", monospace;
+  letter-spacing: .12em;
+}
+
+/* Motion */
+
+@keyframes sssHeadingEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sssGlowPulse {
+  0%, 100% { transform: scale(.9); opacity: .6; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+@keyframes sssRingRotate {
+  to { rotate: 360deg; }
+}
+
+@keyframes sssCardFloatOne {
+  0%, 100% { translate: 0 0; }
+  50% { translate: -7px -15px; }
+}
+
+@keyframes sssCardFloatTwo {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 7px -18px; }
+}
+
+@keyframes sssCardFloatThree {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -12px; }
+}
+
+/* Tablet */
+
+@media(max-width:900px) {
+  .sss-motion-hero {
+    grid-template-columns: 1fr;
+    padding-top: 85px;
+  }
+
+  .sss-motion-scene {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    height: 480px;
+  }
+}
+
+/* Mobile */
+
+@media(max-width:560px) {
+  .sss-motion-hero {
+    padding-inline: 20px;
+    gap: 12px;
+  }
+
+  .sss-motion-scene {
+    height: 350px;
+    overflow: hidden;
+  }
+
+  .sss-blueprint-card {
+    width: 65%;
+    height: 190px;
+    left: 0;
+    padding: 12px;
+  }
+
+  .sss-blueprint {
+    height: 115px;
+  }
+
+  .sss-design-card {
+    width: 52%;
+    height: 175px;
+    padding: 12px;
+    bottom: 9%;
+  }
+
+  .sss-mini-building {
+    height: 105px;
+  }
+
+  .sss-stat-card {
+    width: 43%;
+    min-height: 105px;
+    padding: 12px;
+  }
+
+  .sss-stat-card strong {
+    font-size: 27px;
+  }
+
+  .sss-center-mark {
+    width: 85px;
+    height: 85px;
+  }
+
+  .sss-center-mark span {
+    font-size: 32px;
+  }
+
+  .sss-scene-caption {
+    font-size: 6px;
+  }
+}
+
+/* Accessibility */
+
+@media(prefers-reduced-motion:reduce) {
+  .sss-motion-hero *,
+  .sss-motion-hero *::before,
+  .sss-motion-hero *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
