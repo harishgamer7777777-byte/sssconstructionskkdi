@@ -847,3 +847,181 @@ a:focus-visible {
 .sss-motion-scene:hover .sss-stat-card {
   filter: brightness(1.12);
 }
+
+/* =================================
+   SSS FLOATING ROBOT MASCOT
+================================= */
+
+.sss-floating-robot {
+  position: fixed;
+  right: 25px;
+  bottom: 95px;
+  width: 135px;
+  z-index: 55;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  opacity: .76;
+  pointer-events: none;
+  animation: sssRobotFloat 5s ease-in-out infinite;
+}
+
+.sss-robot {
+  width: 105px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  filter: drop-shadow(0 12px 20px #0008);
+  transform-style: preserve-3d;
+}
+
+.sss-robot-glow {
+  position: absolute;
+  width: 125px;
+  height: 125px;
+  top: 10px;
+  border-radius: 50%;
+  background: #d5aa6225;
+  filter: blur(28px);
+}
+
+.sss-robot-antenna {
+  width: 3px;
+  height: 18px;
+  background: #d5aa62;
+  position: relative;
+}
+
+.sss-robot-antenna:before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #f3d48d;
+  border-radius: 50%;
+  top: -7px;
+  left: -3px;
+  box-shadow: 0 0 12px #e7bd69;
+}
+
+.sss-robot-head {
+  width: 90px;
+  height: 76px;
+  border: 3px solid #d5aa62;
+  border-radius: 22px;
+  background: linear-gradient(145deg,#303a3d,#080d10);
+  box-shadow:
+    inset 0 0 18px #ffffff17,
+    0 0 25px #d5aa6230;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 19px;
+  position: relative;
+}
+
+.sss-robot-head:after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid #ffffff20;
+  border-radius: 15px;
+}
+
+.sss-robot-eye {
+  width: 10px;
+  height: 10px;
+  background: #f4d895;
+  border-radius: 50%;
+  box-shadow: 0 0 13px #f4d895;
+  animation: sssRobotBlink 5s infinite;
+}
+
+.sss-robot-neck {
+  width: 22px;
+  height: 9px;
+  background: #a88751;
+}
+
+.sss-robot-body {
+  width: 68px;
+  height: 58px;
+  background: linear-gradient(135deg,#d6bd8d,#726044);
+  border: 2px solid #e2c98e;
+  border-radius: 15px 15px 20px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: inset 0 0 12px #fff5;
+}
+
+.sss-robot-body span {
+  color: #17130c;
+  font: bold 17px "Cormorant Garamond",serif;
+}
+
+.sss-robot-body i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #d5aa62;
+  border-radius: 50%;
+  bottom: 7px;
+  box-shadow: 0 0 8px #d5aa62;
+}
+
+.sss-robot-arm {
+  position: absolute;
+  top: 104px;
+  width: 13px;
+  height: 43px;
+  background: linear-gradient(#d5c094,#786344);
+  border-radius: 12px;
+}
+
+.sss-arm-left {
+  left: 7px;
+  transform: rotate(18deg);
+}
+
+.sss-arm-right {
+  right: 7px;
+  transform: rotate(-18deg);
+}
+
+.sss-robot-caption {
+  margin-top: 12px;
+  color: #d5b77b;
+  font: 7px "DM Mono",monospace;
+  letter-spacing: .12em;
+  text-shadow: 0 2px 8px #000;
+  white-space: nowrap;
+}
+
+@keyframes sssRobotFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-13px); }
+}
+
+@keyframes sssRobotBlink {
+  0%,45%,49%,100% { transform: scaleY(1); }
+  47% { transform: scaleY(.1); }
+}
+
+@media(max-width:600px) {
+  .sss-floating-robot {
+    right: 8px;
+    bottom: 85px;
+    transform: scale(.78);
+    transform-origin: bottom right;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .sss-floating-robot,
+  .sss-robot-eye {
+    animation: none !important;
+  }
+}
