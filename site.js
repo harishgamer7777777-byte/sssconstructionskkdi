@@ -4,3 +4,164 @@
 ;(()=>{const bar=document.querySelector('.page-progress');let ticking=false;const paint=()=>{if(!bar)return;const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?scrollY/max*100:0)+'%';ticking=false};addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(paint);ticking=true}},{passive:true});paint();const cards=[...document.querySelectorAll('[data-lightbox]')],box=document.querySelector('.lightbox'),photo=box?.querySelector('img'),index=box?.querySelector('.lightbox-index');let active=0;const show=n=>{if(!cards.length||!box)return;active=(n+cards.length)%cards.length;const a=cards[active];photo.src=a.href;photo.alt=a.querySelector('img')?.alt||'SSS Constructions project';index.textContent=String(active+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');box.classList.add('open');box.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'};const close=()=>{box?.classList.remove('open');box?.setAttribute('aria-hidden','true');document.body.style.overflow=''};cards.forEach((a,i)=>a.addEventListener('click',e=>{e.preventDefault();show(i)}));box?.querySelector('.lightbox-close')?.addEventListener('click',close);box?.querySelector('.lightbox-prev')?.addEventListener('click',()=>show(active-1));box?.querySelector('.lightbox-next')?.addEventListener('click',()=>show(active+1));box?.addEventListener('click',e=>{if(e.target===box)close()});addEventListener('keydown',e=>{if(!box?.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(active-1);if(e.key==='ArrowRight')show(active+1)});if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.startViewTransition){document.querySelectorAll('a[href]').forEach(a=>{const u=new URL(a.href,location.href);if(u.origin!==location.origin||u.pathname===location.pathname||a.target||a.hasAttribute('download'))return;a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();document.startViewTransition(()=>location.href=u.href)})})}})();
 ;(()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('.work-card img').forEach(img=>{img.addEventListener('error',()=>{const card=img.closest('.work-card');card?.classList.add('image-missing');img.remove()},{once:true});if(img.complete&&img.naturalWidth===0){img.dispatchEvent(new Event('error'))}});if(!reduce){document.querySelectorAll('main section,main .card,main .split,main .form-card,main .section-head').forEach((el,i)=>{if(el.classList.contains('reveal'))return;el.classList.add('reveal');el.style.transitionDelay=Math.min((i%5)*55,220)+'ms'});const nodes=document.querySelectorAll('.reveal');const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'});nodes.forEach(el=>observer.observe(el))}})();
 ;(()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce||!matchMedia('(pointer:fine)').matches)return;document.querySelectorAll('[data-spotlight]').forEach(el=>{el.addEventListener('pointermove',event=>{const rect=el.getBoundingClientRect();el.style.setProperty('--spot-x',((event.clientX-rect.left)/rect.width*100)+'%');el.style.setProperty('--spot-y',((event.clientY-rect.top)/rect.height*100)+'%')},{passive:true})});document.querySelectorAll('[data-magnetic]').forEach(el=>{el.addEventListener('pointermove',event=>{const rect=el.getBoundingClientRect();el.style.setProperty('--mag-x',((event.clientX-rect.left-rect.width/2)*.1)+'px');el.style.setProperty('--mag-y',((event.clientY-rect.top-rect.height/2)*.1)+'px')},{passive:true});el.addEventListener('pointerleave',()=>{el.style.setProperty('--mag-x','0px');el.style.setProperty('--mag-y','0px')})})})();
+
+/* ==========================================
+   SSS CONSTRUCTIONS — MOTION ENGINE
+========================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (reducedMotion) return;
+
+  // Automatically reveal important page sections
+  const revealTargets = [
+    "section",
+    ".card",
+    ".service-card",
+    ".project-card",
+    ".feature-card",
+    ".hero-content",
+    ".about-content",
+    ".contact-card"
+  ];
+
+  const elements = document.querySelectorAll(
+    revealTargets.join(",")
+  );
+
+  elements.forEach((element) => {
+    if (
+      element.closest("header, nav, footer") ||
+      element.classList.contains("motion-reveal")
+    ) return;
+
+    element.classList.add("motion-reveal");
+  });
+
+  // Reveal elements when they enter the viewport
+  const observer = new IntersectionObserver(
+    (entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.12,
+      rootMargin: "0px 0px -35px 0px"
+    }
+  );
+
+  document
+    .querySelectorAll(".motion-reveal, .motion-left, .motion-right")
+    .forEach((element) => observer.observe(element));
+
+  // Stagger cards inside each group
+  document.querySelectorAll(
+    ".services-grid, .projects-grid, .features-grid"
+  ).forEach((group) => {
+    Array.from(group.children).forEach((card, index) => {
+      card.style.transitionDelay =
+        `${Math.min(index * 90, 450)}ms`;
+    });
+  });
+
+  // Subtle 3D tilt for cards
+  const tiltCards = document.querySelectorAll(
+    ".service-card, .project-card, .feature-card"
+  );
+
+  tiltCards.forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "mouse") return;
+
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+
+      const rotateY = (x - 0.5) * 5;
+      const rotateX = (0.5 - y) * 5;
+
+      card.style.transform =
+        `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
+    });
+
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "";
+    });
+  });
+
+  // Gentle parallax on marked images
+  const parallaxItems = document.querySelectorAll(
+    ".parallax-image"
+  );
+
+  let scrollScheduled = false;
+
+  window.addEventListener("scroll", () => {
+    if (scrollScheduled) return;
+
+    scrollScheduled = true;
+
+    requestAnimationFrame(() => {
+      parallaxItems.forEach((item) => {
+        const rect = item.getBoundingClientRect();
+
+        if (rect.bottom > 0 && rect.top < window.innerHeight) {
+          const offset =
+            (rect.top - window.innerHeight / 2) * -0.035;
+
+          item.style.transform = `translateY(${offset}px)`;
+        }
+      });
+
+      scrollScheduled = false;
+    });
+  }, { passive: true });
+
+  // Small decorative gold particles
+  const particleCount = 12;
+
+  for (let i = 0; i < particleCount; i++) {
+    const particle = document.createElement("span");
+
+    particle.className = "motion-particle";
+    particle.setAttribute("aria-hidden", "true");
+
+    particle.style.left = `${Math.random() * 100}%`;
+    particle.style.animationDuration =
+      `${12 + Math.random() * 15}s`;
+
+    particle.style.animationDelay =
+      `${Math.random() * 15}s`;
+
+    document.body.appendChild(particle);
+  }
+
+  // Smooth same-page navigation
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const targetId = link.getAttribute("href");
+
+      if (!targetId || targetId === "#") return;
+
+      const target = document.querySelector(targetId);
+
+      if (!target) return;
+
+      event.preventDefault();
+
+      target.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    });
+  });
+
+  console.log("SSS CONSTRUCTIONS Motion Engine activated.");
+});
