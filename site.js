@@ -165,3 +165,52 @@ document.addEventListener("DOMContentLoaded", () => {
 
   console.log("SSS CONSTRUCTIONS Motion Engine activated.");
 });
+
+/* SSS — 3D architectural hero interaction */
+(() => {
+  const scene = document.querySelector(".sss-motion-scene");
+
+  if (!scene) return;
+
+  const cards = scene.querySelectorAll(
+    ".sss-blueprint-card, .sss-design-card, .sss-stat-card"
+  );
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const finePointer = window.matchMedia(
+    "(pointer: fine)"
+  ).matches;
+
+  if (reduceMotion || !finePointer) return;
+
+  scene.addEventListener("pointermove", (event) => {
+    const rect = scene.getBoundingClientRect();
+
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+
+    cards.forEach((card, index) => {
+      const depth = (index + 1) * 4;
+
+      card.style.setProperty(
+        "--sss-tilt-x",
+        `${-y * depth}deg`
+      );
+
+      card.style.setProperty(
+        "--sss-tilt-y",
+        `${x * depth}deg`
+      );
+    });
+  });
+
+  scene.addEventListener("pointerleave", () => {
+    cards.forEach((card) => {
+      card.style.removeProperty("--sss-tilt-x");
+      card.style.removeProperty("--sss-tilt-y");
+    });
+  });
+})();
