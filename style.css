@@ -99,3 +99,310 @@ a.btn[data-magnetic]:hover{transform:translate(var(--mag-x),calc(var(--mag-y) - 
 @keyframes localGridFloat{0%,100%{transform:perspective(760px) rotateX(64deg) rotateZ(-26deg) translate3d(0,0,0)}50%{transform:perspective(760px) rotateX(64deg) rotateZ(-18deg) translate3d(-12px,-20px,0)}}
 @media(max-width:760px){.hero:before{background-size:38px 38px}.hero-signal{margin-top:24px}.hero-signal span{font-size:8px}.local-studio{padding-inline:16px}.local-studio__canvas{min-height:500px;padding:42px 25px 72px}.local-studio__grid{width:125vw;right:-55%;top:-9%;opacity:.5}.local-studio__index{left:24px;right:auto;bottom:20px;text-align:left}.faq-section{grid-template-columns:1fr;gap:32px}}
 @media(prefers-reduced-motion:reduce){.hero:before,.hero:after,.hero-visual--kinetic:before,.hero-visual--kinetic:after,.local-studio__grid{animation:none!important}a.btn[data-magnetic],a.btn[data-magnetic]:hover{transform:none!important}}
+
+/* ==========================================
+   SSS CONSTRUCTIONS — PREMIUM MOTION EFFECTS
+   Black • Gold • Luxury
+========================================== */
+
+:root {
+  --motion-gold: #d6ad60;
+  --motion-gold-light: #f5d995;
+  --motion-black: #080808;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Premium selection */
+::selection {
+  background: var(--motion-gold);
+  color: #080808;
+}
+
+/* Gold animated background */
+body {
+  background-attachment: fixed;
+}
+
+/* Gold glow buttons */
+button,
+.btn,
+a.btn,
+.button,
+.cta-button {
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    background .35s ease,
+    color .35s ease;
+}
+
+button:hover,
+.btn:hover,
+a.btn:hover,
+.button:hover,
+.cta-button:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 8px 25px rgba(214, 173, 96, .25),
+    0 0 18px rgba(214, 173, 96, .18);
+}
+
+/* Animated gold border */
+.btn,
+.button,
+.cta-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before,
+.button::before,
+.cta-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255,255,255,.35),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left .65s ease;
+  pointer-events: none;
+}
+
+.btn:hover::before,
+.button:hover::before,
+.cta-button:hover::before {
+  left: 150%;
+}
+
+/* Card lift effect */
+.card,
+.service-card,
+.project-card,
+.feature-card,
+[class*="card"] {
+  transition:
+    transform .4s cubic-bezier(.2,.8,.2,1),
+    box-shadow .4s ease,
+    border-color .4s ease;
+}
+
+.card:hover,
+.service-card:hover,
+.project-card:hover,
+.feature-card:hover {
+  transform: translateY(-9px);
+  border-color: rgba(214,173,96,.65);
+  box-shadow: 0 18px 45px rgba(0,0,0,.25);
+}
+
+/* Image zoom */
+.project-card img,
+.service-card img,
+.gallery img {
+  transition: transform .7s cubic-bezier(.2,.8,.2,1);
+}
+
+.project-card:hover img,
+.service-card:hover img,
+.gallery img:hover {
+  transform: scale(1.06);
+}
+
+/* Gold navigation underline */
+nav a,
+.nav-links a,
+header a {
+  position: relative;
+}
+
+nav a::after,
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  height: 2px;
+  width: 0;
+  background: var(--motion-gold);
+  transition: width .3s ease;
+}
+
+nav a:hover::after,
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Glassmorphism */
+.glass,
+.glass-card {
+  background: rgba(255,255,255,.055);
+  border: 1px solid rgba(214,173,96,.2);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 12px 35px rgba(0,0,0,.15);
+}
+
+/* Gold gradient text */
+.gold-text {
+  background: linear-gradient(
+    110deg,
+    #a77a32,
+    #ffe6a8,
+    #c39446,
+    #fff0c5
+  );
+  background-size: 250% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: goldShimmer 5s linear infinite;
+}
+
+@keyframes goldShimmer {
+  to { background-position: 250% center; }
+}
+
+/* Scroll reveal */
+.motion-reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition:
+    opacity .8s ease,
+    transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.motion-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Directional reveals */
+.motion-left {
+  opacity: 0;
+  transform: translateX(-45px);
+  transition: .8s ease;
+}
+
+.motion-right {
+  opacity: 0;
+  transform: translateX(45px);
+  transition: .8s ease;
+}
+
+.motion-left.is-visible,
+.motion-right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Staggered content */
+.motion-delay-1 { transition-delay: .1s; }
+.motion-delay-2 { transition-delay: .2s; }
+.motion-delay-3 { transition-delay: .3s; }
+.motion-delay-4 { transition-delay: .4s; }
+
+/* Floating effect */
+.float-animation {
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Gold separator */
+.gold-line {
+  height: 2px;
+  width: 80px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--motion-gold),
+    transparent
+  );
+  margin: 18px 0;
+}
+
+/* Animated loading spinner */
+.motion-spinner {
+  width: 35px;
+  height: 35px;
+  border: 3px solid rgba(214,173,96,.2);
+  border-top-color: var(--motion-gold);
+  border-radius: 50%;
+  animation: spinMotion .8s linear infinite;
+}
+
+@keyframes spinMotion {
+  to { transform: rotate(360deg); }
+}
+
+/* Subtle image parallax preparation */
+.parallax-image {
+  will-change: transform;
+  transition: transform .2s ease-out;
+}
+
+/* Floating gold particles */
+.motion-particle {
+  position: fixed;
+  z-index: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--motion-gold-light);
+  box-shadow: 0 0 12px rgba(245,217,149,.7);
+  pointer-events: none;
+  animation: particleRise linear infinite;
+}
+
+@keyframes particleRise {
+  from {
+    transform: translateY(105vh) scale(.5);
+    opacity: 0;
+  }
+  15% { opacity: .7; }
+  85% { opacity: .5; }
+  to {
+    transform: translateY(-10vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Focus accessibility */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--motion-gold-light);
+  outline-offset: 4px;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .motion-reveal,
+  .motion-left,
+  .motion-right {
+    opacity: 1;
+    transform: none;
+  }
+}
