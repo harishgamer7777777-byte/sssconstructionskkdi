@@ -1040,3 +1040,22 @@ a:focus-visible {
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b88b3e;outline-offset:4px}
 @media(max-width:760px){.sss-path-grid{grid-template-columns:1fr}.sss-motion-copy h1{font-size:clamp(38px,9vw,64px)}.sss-floating-robot{display:none}}
 @media(prefers-reduced-motion:reduce){.sss-path-step{transition:none}.sss-path-step:hover{transform:none}html{scroll-behavior:auto}}
+
+/* SSS luxury studio upgrade */
+.site-header{background:rgba(255,252,245,.88);box-shadow:0 8px 30px #5c44200a}
+.site-nav .nav-cta,.btn{border-radius:8px}.btn:not(.secondary){background:linear-gradient(115deg,#8b642e,#ad8546 55%,#8b642e);color:#fff}
+main .card,.form-card,.work-card{border-radius:18px;box-shadow:0 14px 40px #48391d0d}
+.sss-motion-hero{background:radial-gradient(ellipse at 76% 40%,#d7bc8355,transparent 52%),linear-gradient(125deg,#fffdf8,#f0e6d4)}
+.sss-motion-hero h1{font-size:clamp(48px,6.5vw,96px);line-height:.98}
+.sss-lux-stage{min-height:350px;display:grid;place-items:center;perspective:1000px;overflow:hidden;position:relative;border:1px solid #d8c5a0;border-radius:24px;background:radial-gradient(ellipse,#fffdf7,#e8dbc2)}
+.sss-lux-model{position:relative;width:150px;height:130px;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(-32deg);animation:sss-villa-orbit 18s linear infinite}
+.sss-lux-face{position:absolute;inset:0;border:1px solid #ad905d;background:repeating-linear-gradient(90deg,#f9f2e4 0 20px,#776b58 21px 35px,#f9f2e4 36px 49px);box-shadow:inset 0 -12px #bda77e}
+.sss-lux-front{transform:translateZ(75px)}.sss-lux-back{transform:rotateY(180deg) translateZ(75px)}.sss-lux-right{transform:rotateY(90deg) translateZ(75px)}.sss-lux-left{transform:rotateY(-90deg) translateZ(75px)}
+.sss-lux-roof{position:absolute;width:170px;height:170px;left:-10px;top:-20px;background:#b69a67;border:2px solid #fff2d4;transform:rotateX(90deg) translateZ(65px)}
+.sss-lux-base{position:absolute;width:230px;height:230px;left:-40px;top:-50px;background:#e4d5b9;border:2px solid #c4a66e;transform:rotateX(90deg) translateZ(-65px)}
+@keyframes sss-villa-orbit{from{transform:rotateX(-18deg) rotateY(-32deg)}to{transform:rotateX(-18deg) rotateY(328deg)}}
+.sss-lux-stage:hover .sss-lux-model,.sss-lux-stage:focus-within .sss-lux-model,.sss-lux-stage[data-paused] .sss-lux-model{animation-play-state:paused}
+.sss-lux-toggle{position:absolute;bottom:16px;right:16px;border:1px solid #b69a67;background:#fffaf0;color:#594323;padding:8px 12px;border-radius:8px;cursor:pointer}
+.sss-ai-prompts{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px}.sss-ai-prompts button{border:1px solid #c5a56c;background:#fffaf0;color:#594323;padding:7px 9px;border-radius:12px;font-size:11px;cursor:pointer}
+.ai-panel{max-width:calc(100vw - 24px);max-height:calc(100dvh - 100px);border-radius:18px}.ai-messages{min-height:0;overflow:auto}.ai-panel:not(.open){visibility:hidden;pointer-events:none}.ai-panel.open{visibility:visible}
+@media(prefers-reduced-motion:reduce){.sss-lux-model{animation:none}.sss-lux-toggle{display:none}}
