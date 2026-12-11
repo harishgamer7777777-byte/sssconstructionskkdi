@@ -1059,3 +1059,29 @@ main .card,.form-card,.work-card{border-radius:18px;box-shadow:0 14px 40px #4839
 .sss-ai-prompts{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px}.sss-ai-prompts button{border:1px solid #c5a56c;background:#fffaf0;color:#594323;padding:7px 9px;border-radius:12px;font-size:11px;cursor:pointer}
 .ai-panel{max-width:calc(100vw - 24px);max-height:calc(100dvh - 100px);border-radius:18px}.ai-messages{min-height:0;overflow:auto}.ai-panel:not(.open){visibility:hidden;pointer-events:none}.ai-panel.open{visibility:visible}
 @media(prefers-reduced-motion:reduce){.sss-lux-model{animation:none}.sss-lux-toggle{display:none}}
+
+/* SSS cinematic motion v4 */
+@media(prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:sss-exit .28s ease both}
+::view-transition-new(root){animation:sss-enter .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sss-exit{to{opacity:0;transform:translateY(-8px)}}
+@keyframes sss-enter{from{opacity:0;transform:translateY(12px)}}
+.sss-cine-heading{animation:sss-heading .85s cubic-bezier(.2,.75,.2,1) both}
+@keyframes sss-heading{from{opacity:0;transform:translateY(24px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+.sss-cine-card{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.sss-cine-card:hover{box-shadow:0 22px 48px #4d371b24}
+.work-card img,.founder-photo img{transition:scale .8s cubic-bezier(.2,.7,.2,1)}
+.work-card:hover img,.founder-photo:hover img{scale:1.045}
+.site-nav a:not(.nav-cta){position:relative}
+.site-nav a:not(.nav-cta):after{content:"";position:absolute;bottom:-5px;left:0;right:0;height:1px;background:#b38b48;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.site-nav a:hover:after,.site-nav a[aria-current=page]:after{transform:scaleX(1)}
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff45 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.btn:hover:after{animation:sss-shine .8s ease}
+@keyframes sss-shine{to{transform:translateX(120%)}}
+.sss-cine-line{height:1px;background:linear-gradient(90deg,transparent,#b38b48,transparent);transform:scaleX(.12);transition:transform 1s ease;pointer-events:none}
+.sss-cine-line.is-visible{transform:scaleX(1)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal,.motion-reveal,.motion-left,.motion-right{opacity:1!important;transform:none!important}}
+#sss-build-film,#sss-build-film.motion-reveal{opacity:1!important;transform:none!important;clip-path:none!important}
