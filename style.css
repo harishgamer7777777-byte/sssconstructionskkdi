@@ -1124,3 +1124,16 @@ main .card h3{font-size:clamp(26px,2.6vw,36px);color:#252b23}main .card p{font-s
 .sss-floating-robot{display:none}.sss-studio-tools{opacity:.9}.ai-launcher{border-radius:40px!important;box-shadow:0 10px 32px #29251e33}
 @media(max-width:800px){.hero.sss-motion-hero{grid-template-columns:1fr;min-height:auto;padding:60px 22px 40px}.sss-motion-hero h1{font-size:clamp(43px,10vw,72px)}.sss-motion-scene{min-height:320px;max-width:100%;border-radius:22px}.section-head{align-items:start}.cards{gap:14px}}
 @media(prefers-reduced-motion:reduce){.sss-motion-scene *{animation:none!important}}
+
+/* SSS editorial project showcase v7 */
+.sss-editorial-gallery{max-width:none;background:#f7f5ef}
+.sss-editorial-grid{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:220px 220px;gap:14px;margin:28px 0}
+.sss-editorial-tile{position:relative;display:block;overflow:hidden;border-radius:20px;background:#ded3bd;isolation:isolate}
+.sss-editorial-tile:first-child{grid-row:span 2}
+.sss-editorial-tile img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.sss-editorial-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#171915b8,transparent 45%);pointer-events:none}
+.sss-editorial-tile span{position:absolute;bottom:18px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;color:white;font:11px Manrope,sans-serif;letter-spacing:.1em;z-index:1}
+.sss-editorial-tile b{display:grid;place-items:center;border:1px solid #fff8;border-radius:50%;width:36px;height:36px;font-size:18px;transition:background .25s,color .25s}
+.sss-editorial-tile:hover img{transform:scale(1.07)}.sss-editorial-tile:hover b{background:#fff;color:#252b23}
+@media(max-width:700px){.sss-editorial-grid{grid-template-columns:1fr 1fr;grid-template-rows:260px 150px;gap:10px}.sss-editorial-tile:first-child{grid-column:span 2;grid-row:auto}.sss-editorial-tile span{left:10px;right:10px;bottom:10px;font-size:9px}.sss-editorial-tile b{width:26px;height:26px}}
+@media(prefers-reduced-motion:reduce){.sss-editorial-tile img{transition:none}.sss-editorial-tile:hover img{transform:none}}
