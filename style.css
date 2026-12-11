@@ -1085,3 +1085,19 @@ main .card,.form-card,.work-card{border-radius:18px;box-shadow:0 14px 40px #4839
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal,.motion-reveal,.motion-left,.motion-right{opacity:1!important;transform:none!important}}
 #sss-build-film,#sss-build-film.motion-reveal{opacity:1!important;transform:none!important;clip-path:none!important}
+
+/* SSS studio experience v5 */
+.sss-studio-tools{position:fixed;right:16px;top:100px;z-index:29;display:flex;gap:6px;align-items:center;background:#fffaf1ee;border:1px solid #d8c39d;border-radius:30px;padding:5px 10px;box-shadow:0 8px 24px #49381915;font-size:11px;color:#594323}
+.sss-studio-tools button{background:transparent;border:0;color:inherit;padding:6px;cursor:pointer}
+.sss-studio-tools button:focus-visible{outline:2px solid #99743b}
+.sss-studio-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#9b7338,#f1d69a);z-index:100;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+main .card,main .work-card{background-image:radial-gradient(circle at var(--spot-x,50%) var(--spot-y,0%),#e8ce9929,transparent 60%),linear-gradient(145deg,#fff,#f6f1e7)}
+.sss-studio-tools{animation:sss-tool-in .7s ease both}
+@keyframes sss-tool-in{from{opacity:0;translate:12px 0}}
+}
+html.sss-motion-off *,html.sss-motion-off *::before,html.sss-motion-off *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+html.sss-motion-off .reveal,html.sss-motion-off .motion-reveal,html.sss-motion-off .motion-left,html.sss-motion-off .motion-right{opacity:1!important;transform:none!important}
+html.sss-motion-off #sss-build-film{height:auto}
+html.sss-motion-off .sss-film-sticky{position:relative;top:0;height:min(600px,85vh)}
+@media(max-width:700px){.sss-studio-tools{top:88px;right:8px;font-size:10px}}
