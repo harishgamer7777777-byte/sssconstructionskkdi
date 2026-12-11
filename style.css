@@ -1025,3 +1025,18 @@ a:focus-visible {
     animation: none !important;
   }
 }
+
+/* SSS premium refresh — scoped, additive */
+.sss-project-path{padding:clamp(48px,7vw,100px) clamp(24px,8vw,120px);background:#f8f4eb;color:#26251f}
+.sss-project-path h2{font-size:clamp(38px,5vw,70px);line-height:1.05;max-width:780px;margin:16px 0 24px;color:#26251f}
+.sss-path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:30px 0}
+.sss-path-step{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(22px,3vw,38px);background:linear-gradient(145deg,#fffefa,#f0e7d6);border:1px solid #d9c8a7;border-radius:16px;box-shadow:0 12px 30px #47361b0b;transition:transform .25s,box-shadow .25s}
+.sss-path-step:hover{transform:translateY(-5px);box-shadow:0 18px 35px #47361b18}
+.sss-path-step h3{font:600 30px "Cormorant Garamond",Georgia,serif;margin:14px 0;color:#29251e}
+.sss-path-step p,.sss-project-path>p{font-size:14px;line-height:1.8;color:#605a50}
+.sss-path-step a{margin-top:auto;color:#79571e;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.sss-path-step .micro{color:#79571e}
+.sss-motion-copy h1{font-size:clamp(42px,5.8vw,92px);line-height:1.02;overflow-wrap:normal}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b88b3e;outline-offset:4px}
+@media(max-width:760px){.sss-path-grid{grid-template-columns:1fr}.sss-motion-copy h1{font-size:clamp(38px,9vw,64px)}.sss-floating-robot{display:none}}
+@media(prefers-reduced-motion:reduce){.sss-path-step{transition:none}.sss-path-step:hover{transform:none}html{scroll-behavior:auto}}
